@@ -7,3 +7,76 @@
 #ring-lab{--storify-seen:#bcb5cb}#ring-lab .storify-cover>.atlas{position:absolute;display:block;inset:calc(var(--storify-border) + var(--storify-pad));width:auto;height:auto;border:0;border-radius:var(--sf-radius);z-index:1}.hero-notes span::before{content:none}.search-speed{padding:20px 0 70px}.search-speed-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.search-card,.speed-card{border:1px solid #e5dcf3;border-radius:28px;padding:30px;background:linear-gradient(135deg,#fff,#f4efff)}.search-card>img,.speed-card>img{width:65px;height:65px;float:left}.search-speed h3{font-size:25px;line-height:1.6;margin-bottom:12px}.search-speed article>p{font-size:13px;color:#8d7e9b;line-height:2.1;margin-bottom:20px}.search-result{padding:22px;border:1px solid #e5deef;background:white;border-radius:18px;box-shadow:0 14px 30px #88729f0b;margin:20px 0}.search-result small{display:block;color:#779383;font-size:10px}.search-result strong{display:block;color:#6f55bf;font-size:18px;margin:8px 0}.search-result p{font-size:11px;color:#92879f;line-height:2}.search-result>span{display:inline-block;border:1px solid #e9e0f6;background:#f6f1fc;border-radius:7px;font-size:9px;color:#9f86b6;padding:3px 7px;margin:10px 0 0 5px}.search-speed ul{padding:0;list-style:none;display:grid;gap:9px;font-size:11px;color:#7d6c91}.search-speed li{display:flex;align-items:center;gap:8px}.search-speed li svg{width:17px;height:17px;color:#9d7bd3}.speed-flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;border:1px solid #e4daf2;background:white;border-radius:18px;padding:28px 14px;margin:20px 0}.speed-flow>span{display:grid;justify-items:center;gap:13px;font-size:10px;color:#907ba8;text-align:center}.speed-flow svg{width:35px;height:35px;padding:7px;box-sizing:content-box;background:#f1eafa;border:1px solid #e7def3;border-radius:14px}.search-speed .micro{font-size:10px;color:#a291af;margin-top:18px;margin-bottom:0}.speed-meter{height:5px;border-radius:5px;background:#e5daf4;overflow:hidden;margin:20px 0}.speed-meter::after{content:'';display:block;width:100%;height:100%;background:linear-gradient(90deg,#a284e5,#77c8b5);transform-origin:right;transform:scaleX(.75)}@media(max-width:760px){.search-speed{padding:10px 0 45px}.search-speed-grid{grid-template-columns:1fr;gap:18px}.search-card,.speed-card{padding:22px;border-radius:23px}.search-speed h3{font-size:23px}.search-speed article>p{font-size:12px}.search-result strong{font-size:16px}.search-result{padding:18px}.search-card>img,.speed-card>img{width:50px;height:50px}}
 @media(max-width:760px){.hero-side{width:125px}.side-one{left:16px}.side-two{right:16px}.hero-art{overflow:clip}}
 .short-video-callout{display:flex;gap:15px;align-items:flex-start;background:#ffffff08;border:1px solid #ffffff20;border-radius:18px;padding:20px;margin-top:22px}.short-video-callout>span{display:grid;place-items:center;border:1px solid #c6a5f255;color:#ceb5f5;border-radius:14px;padding:12px;background:#b58dd31a}.short-video-callout strong{color:#e6d9f4;font-size:14px}.short-video-callout p{font-size:12px;color:#b6a3c8;line-height:2;margin:7px 0}.short-video-callout small{font-size:10px;color:#9787aa}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .brand img {
+    animation: storify-arrival 620ms ease-out;
+  }
+  @keyframes storify-arrival {
+    from { transform: translate(-14px, 7px) rotate(-12deg); }
+    68% { transform: translate(2px, -2px) rotate(3deg); }
+    to { transform: none; }
+  }
+  .button[data-demo] { transition: scale 160ms ease-out, transform 200ms ease; }
+  .button[data-demo]:active { scale: .96; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes storify-rise {
+    from { opacity: .18; translate: 0 12px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  .hero-copy h1 { animation: storify-rise .48s ease-out; }
+  .hero-copy .lead { animation: storify-rise .48s .08s ease-out backwards; }
+  .faq-items details[open] p, .shot-arrival { animation: storify-rise .32s ease-out; }
+  .motion-ready :is(.studio-visual, .commerce-art, .workspace-window).reveal:not(.revealed) {
+    transform: translateY(24px) scale(.96);
+  }
+  @media (min-width: 780px) {
+    :is(.steps-grid, .gesture-grid, .interaction-grid, .feature-catalogue) > .reveal:nth-child(3n+2) { transition-delay: 75ms; }
+    :is(.steps-grid, .gesture-grid, .interaction-grid, .feature-catalogue) > .reveal:nth-child(3n) { transition-delay: 150ms; }
+  }
+}
+.motion-ready .reveal:focus-within { opacity: 1; transform: none; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready .reveal { transition: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-art .side-one { --offset: 68px; --tilt: 14deg; }
+  .hero-art .side-two { --offset: -68px; --tilt: -14deg; }
+  .hero-art.revealed .hero-side {
+    animation: storify-fan 900ms cubic-bezier(.2,.75,.24,1) backwards;
+  }
+  @keyframes storify-fan {
+    from { translate: var(--offset) 26px; rotate: var(--tilt); scale: .8; }
+  }
+  @keyframes storify-pop {
+    from { scale: .65; rotate: -13deg; }
+    68% { scale: 1.09; rotate: 3deg; }
+  }
+  .style-tile.revealed .atlas,
+  .revealed :is(.section-icon,.feature-icon),
+  .motion-art.revealed .motion-badge {
+    animation: storify-pop 650ms ease-out backwards;
+  }
+  .style-tile:nth-child(even) .atlas { animation-delay: 100ms; }
+  .metric-row { position: relative; }
+  .metric-row.revealed::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: linear-gradient(to left, #6461d4, #b3adff, transparent);
+    transform-origin: right;
+    animation: storify-trace 950ms ease-out;
+  }
+  @keyframes storify-trace { from { transform: scaleX(0); } }
+  :is(.segmented,.motion-options,.story-rail,.hero-palette) button:active { scale: .93; }
+  @media (hover: hover) {
+    .hero-side, .style-tile .style-ring, .feature-icon { transition: translate .28s ease, rotate .28s ease; }
+    .hero-art:hover .side-one { translate: -9px -8px; rotate: -4deg; }
+    .hero-art:hover .side-two { translate: 9px -8px; rotate: 4deg; }
+    .style-tile:hover .style-ring, article:hover .feature-icon { translate: 0 -6px; rotate: 5deg; }
+  }
+}
