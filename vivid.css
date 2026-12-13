@@ -80,3 +80,21 @@
     .style-tile:hover .style-ring, article:hover .feature-icon { translate: 0 -6px; rotate: 5deg; }
   }
 }
+
+.faq .faq-items details {padding:0 1rem}
+.faq .faq-items summary {position:relative;display:grid;place-items:center;min-height:3.4rem;box-sizing:border-box;padding:.75rem 1.65rem;text-align:center;line-height:1.75;list-style:none}
+.faq .faq-items summary::after {position:absolute;inset-inline-end:.15rem;top:50%;transform:translateY(-50%);line-height:1}
+.faq .faq-items details p {padding:0 .6rem 1rem;margin:0}
+.feature-guide {padding-block:3rem 5rem}
+.feature-guide>p {color:var(--muted);margin:.7rem 0 2rem}
+.guide-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.2rem;align-items:start}
+.guide-card {--guide-tint:#edf5ff;background:white;border:1px solid #e6dfef;border-radius:22px;overflow:hidden;box-shadow:0 8px 26px #49326a09}
+.guide-card:nth-child(2){--guide-tint:#fff0eb}.guide-card:nth-child(3){--guide-tint:#fff7e2}.guide-card:nth-child(4){--guide-tint:#eefaf5}.guide-card:nth-child(5){--guide-tint:#f3ecff}
+.guide-card header {display:flex;align-items:center;gap:.8rem;background:linear-gradient(105deg,white,var(--guide-tint));padding:1rem}
+.guide-card h3 {font-size:1.15rem;line-height:1.6;margin:0}
+.guide-card details {border-top:1px solid #eee9f4;margin-inline:1rem}
+.guide-card summary {display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:46px;font-weight:650;font-size:.92rem;cursor:pointer;list-style:none}
+.guide-card summary::after {content:'+';color:#79549b;font-size:1.18rem}.guide-card details[open] summary::after {content:'−'}
+.guide-card summary::-webkit-details-marker,.faq summary::-webkit-details-marker {display:none}
+.guide-card details p {font-size:.87rem;line-height:1.95;color:#584f68;padding-bottom:1rem}
+.guide-card summary:focus-visible,.faq summary:focus-visible {outline:2px solid #7750a4;outline-offset:-2px;border-radius:4px}
