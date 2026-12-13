@@ -44,3 +44,16 @@ document.getElementById('workspace-shot').addEventListener('load', ({target}) =>
     select(buttons[0]);
     choices.hidden = false;
 })();
+
+(() => {
+    const studio = document.querySelector('#studio');
+    const controls = studio?.querySelector('.scene-controls');
+    if (!controls) return;
+    controls.hidden = false;
+    controls.addEventListener('click', event => {
+        const selected = event.target.closest('button[data-show]');
+        if (!selected) return;
+        for (const scene of studio.querySelectorAll('[data-scene]')) scene.hidden = scene.dataset.scene !== selected.dataset.show;
+        for (const button of controls.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button === selected));
+    });
+})();
