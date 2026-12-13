@@ -27,3 +27,20 @@ document.getElementById('workspace-shot').addEventListener('load', ({target}) =>
     target.classList.remove('shot-arrival');
     requestAnimationFrame(() => requestAnimationFrame(() => target.classList.add('shot-arrival')));
 });
+
+(() => {
+    const guide = document.querySelector('#feature-catalog.buyer-guide');
+    if (!guide) return;
+    const choices = guide.querySelector('.buyer-choices');
+    const buttons = [...choices.querySelectorAll('button')];
+    function select(active) {
+        for (const button of buttons) {
+            const selected = button === active;
+            button.setAttribute('aria-pressed', String(selected));
+            document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+        }
+    }
+    for (const button of buttons) button.addEventListener('click', () => select(button));
+    select(buttons[0]);
+    choices.hidden = false;
+})();
