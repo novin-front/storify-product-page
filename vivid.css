@@ -117,3 +117,36 @@
 @media(max-width:540px){.buyer-list{grid-template-columns:1fr;gap:1rem}}
 
 .studio-benefits{margin:1.6rem 0}.studio-benefits>div{border-inline-start:2px solid #b99ada;padding-inline-start:1rem;margin-block:1.1rem}.studio-benefits dt{font-weight:750;color:#fff}.studio-benefits dd,.studio-more p{margin:.3rem 0;color:#e5dced;line-height:1.9;font-size:.95rem}.studio-more summary{cursor:pointer;color:#ecdfff;padding-block:.6rem}.studio .studio-visual{align-self:center}.studio-overlay{position:absolute;inset:auto 8% 12%;border-radius:1rem;background:#fff;color:#30223f;padding:1rem;text-align:center;box-shadow:0 6px 25px #21142c55}.studio-overlay div,.scene-controls{display:flex;justify-content:center;gap:.45rem;flex-wrap:wrap}.studio-overlay span{padding:.35rem .7rem;border-radius:.6rem;background:#eee7fa;margin-top:.5rem}.scene-controls{padding:.8rem .35rem}.scene-controls button,.studio .editor-bottom button{font:inherit;font-size:.85rem;padding:.55rem .75rem;min-height:44px;border-radius:.7rem;cursor:pointer;background:transparent;color:#fff;border:1px solid #ffffff55}.scene-controls button[aria-pressed=true]{color:#2a1b40;background:#f2e7ff}.studio [data-scene][hidden],.scene-controls[hidden]{display:none}
+
+.visual-feature {
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(1.5rem,5vw,4.5rem);
+  margin-block:clamp(3rem,7vw,6rem);
+}
+.visual-copy h2 {font-size:clamp(1.8rem,3.8vw,3rem);line-height:1.45;margin:0 0 .75rem}
+.visual-copy p {line-height:1.95}
+.visual-feature-image {
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:1.5rem;
+  border:1px solid #e6deef;
+}
+#image-delivery .visual-feature-image {aspect-ratio:4/3;object-fit:cover}
+.poll-result {margin-top:1rem;--vote-color:#20816c}
+.poll-result--cream {--vote-color:#9c652c}
+.poll-result-line {display:flex;align-items:center;justify-content:space-between;gap:.65rem}
+.poll-result-line bdi {font-weight:800;color:var(--vote-color);white-space:nowrap}
+.poll-result progress {
+  display:block;width:100%;height:.55rem;margin-top:.4rem;
+  appearance:none;border:0;border-radius:1rem;overflow:hidden;
+  background:#e4dcef;color:var(--vote-color);accent-color:var(--vote-color);
+}
+.poll-result progress::-webkit-progress-bar {background:#e4dcef;border-radius:1rem}
+.poll-result progress::-webkit-progress-value {background:var(--vote-color);border-radius:1rem}
+.poll-result progress::-moz-progress-bar {background:var(--vote-color);border-radius:1rem}
+@media (max-width:760px) {
+  .visual-feature {grid-template-columns:minmax(0,1fr)}
+}
