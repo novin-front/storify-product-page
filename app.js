@@ -10,8 +10,8 @@ const features=[
 const catalogue=document.getElementById('feature-catalogue');features.forEach(([title,items],i)=>{const section=document.createElement('section');section.className='feature-group';const h=document.createElement('h3'),n=document.createElement('span');n.textContent=String(i+1).padStart(2,'0');h.append(n,document.createTextNode(title));const ul=document.createElement('ul');items.forEach(text=>{const li=document.createElement('li');li.textContent=text;ul.append(li);});section.append(h,ul);catalogue.append(section);});
 document.querySelectorAll('[data-layout]').forEach(button=>button.onclick=()=>{document.querySelectorAll('[data-layout]').forEach(n=>n.setAttribute('aria-pressed',String(n===button)));document.getElementById('story-rail').className='story-rail '+button.dataset.layout;});
 document.getElementById('brand-color').oninput=e=>document.getElementById('story-rail').style.setProperty('--accent',e.target.value);
-const shots={studio:'استودیوی بصری',analytics:'آمار و نمودارهای',settings:'تنظیمات'};
-function shot(key){const img=document.getElementById('workspace-shot');img.src='assets/'+key+'.png';img.alt='تصویر واقعی '+shots[key]+' استوریفای';img.parentElement.scrollTop=0;document.querySelectorAll('[data-shot]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.shot===key)));}
+const shots={designer:'استودیو',answers:'پاسخ‌های',sales:'گزارش فروش',dashboard:'پیشخوان',templates:'قالب‌های',report:'گزارش بازدید',studio:'استودیوی بصری',analytics:'مسیر خرید',settings:'تنظیمات'};
+function shot(key){const img=document.getElementById('workspace-shot');img.src='assets/'+key+'.png';document.querySelector('#sf-zoom').href=img.src;img.alt='تصویر واقعی '+shots[key]+' استوریفای';img.parentElement.scrollTop=0;img.parentElement.scrollLeft=0;document.querySelectorAll('[data-shot]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.shot===key)));}
 document.querySelectorAll('[data-shot]').forEach(button=>button.onclick=()=>shot(button.dataset.shot));document.querySelector('[data-show-analytics]').onclick=()=>shot('analytics');
 document.getElementById('copy-shortcode').onclick=async()=>{const status=document.getElementById('copy-status');try{await navigator.clipboard.writeText('[storify layout="vertical"]');status.textContent='کپی شد';}catch{status.textContent='کد را انتخاب و کپی کنید.';}};
 const dialog=document.getElementById('demo'),pause=document.getElementById('demo-pause'),select=document.getElementById('demo-color'),add=document.getElementById('demo-add'),status=document.getElementById('demo-status'),title=document.getElementById('demo-title'),bars=[...dialog.querySelectorAll('progress')];let opener,index=0,elapsed=0,paused=false,last=0,frame,held=false,switching=false;
@@ -27,3 +27,32 @@ const zones=dialog.querySelector('.demo-tapzones');zones.addEventListener('point
 select.onchange=()=>{setPause(true);add.disabled=!select.value;status.textContent='';add.textContent='افزودن به سبد آزمایشی';};add.onclick=()=>{setPause(true);status.textContent='✓ به سبد نمایشی اضافه شد؛ هیچ سفارش واقعی ثبت نشده است.';add.disabled=true;add.textContent='به سبد نمایشی اضافه شد';};
 dialog.addEventListener('keydown',e=>{if(e.target===select)return;if(e.key==='ArrowLeft'){e.preventDefault();show(index+1);}if(e.key==='ArrowRight'){e.preventDefault();show(index-1);}if(e.key===' '){e.preventDefault();setPause(!paused);}});
 })();
+
+const templateTabs=document.querySelectorAll('[data-page]');
+function showTemplates(page){
+ templateTabs.forEach(tab=>tab.setAttribute('aria-pressed',String(Number(tab.dataset.page)===page)));
+ document.querySelectorAll('.sf-cards figure').forEach((item,i)=>item.hidden=Math.floor(i/6)!==page);
+}
+templateTabs.forEach(tab=>tab.onclick=()=>showTemplates(Number(tab.dataset.page)));
+showTemplates(0);
+const insights=[
+ ['۱٬۰۰۰ نفر شروع کردند','برای بررسی جذابیت کاور، تعداد پخش را با استوری‌های قبلی در جایگاه و بازهٔ زمانی مشابه مقایسه کن.'],
+ ['۳۸٪ تا آخر ندیدند','نمایش هر اسلاید را مقایسه کن. اگر افت بعد از معرفی طولانی است، ویدیوی محصول را به اسلاید اول بیاور.'],
+ ['۳۸۰ نفر محصول را باز نکردند','از ۶۲۰ نفری که تا آخر دیدند، ۲۴۰ نفر محصول را باز کردند. جای دکمه را روی موبایل بررسی کن و متن «انتخاب رنگ» را امتحان کن.'],
+ ['۱۵۰ نفر به سبد اضافه نکردند','از ۲۴۰ نفری که محصول را باز کردند، ۹۰ نفر آن را به سبد افزودند. موجودی رنگ‌ها و سایزها را بررسی کن و راهنمای اندازه بگذار.']
+];
+const stages=document.querySelectorAll('.sf-bars button');
+stages.forEach((stage,i)=>stage.onclick=()=>{
+ stages.forEach(item=>item.setAttribute('aria-pressed',String(stage===item)));
+ document.querySelector('.sf-advice strong').textContent=insights[i][0];
+ document.querySelector('.sf-advice p').textContent=insights[i][1];
+});
+document.querySelector('#sf-report').onclick=()=>shot('report');
+const workflowFilm = document.getElementById('workflow-film');
+document.querySelectorAll('[data-seek]').forEach(button => {
+    button.addEventListener('click', () => {
+        workflowFilm.currentTime = Number(button.dataset.seek);
+        workflowFilm.scrollIntoView({block: 'center'});
+        workflowFilm.play().catch(() => workflowFilm.focus());
+    });
+});
