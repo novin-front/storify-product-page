@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; img-src blob: data:; media-src blob: data:; connect-src blob: data:; style-src 'self' file: 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<script src="font.js"></script><link rel="icon" href="data:,"><script src="local-id.js"></script><title>استودیوی آزمایشی استوریفای ۲</title>
+<link rel="stylesheet" href="editor.css">
+<link rel="stylesheet" href="trial.css">
+</head>
+<body>
+<div class="trial">
+  <div class="topbar"><a href="../index.html#try-storify">استوریفای ۲</a><span>استودیوی آزمایشی</span><button id="clear">پاک کردن همه</button></div>
+  <div class="intro">
+    <h1>استوری خودت را بساز</h1>
+    <p>رسانه روی دستگاهت می‌ماند. قبل از بستن یا تازه‌سازی صفحه، از هر اسلاید خروجی بگیر. انتشار و اتصال به فروشگاه در نسخهٔ نصب‌شده فعال‌اند.</p>
+  </div>
+  <div class="commands">
+    <input id="files" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" multiple hidden>
+    <button class="primary" id="add">＋ عکس یا ویدیو</button>
+    <button id="blank">بوم خالی</button>
+    <button id="templates">۱۵۰ قالب</button>
+    <button id="edit-movie">تدوین و افزودن صدا</button>
+    <button id="restore" hidden>بازگشت به اصل</button>
+    <button id="save">خروجی اسلاید ↓</button>
+  </div>
+  <small>JPG، PNG، WebP، MP4 یا WebM · هر فایل تا ۲۰ مگابایت · حداکثر ۶ اسلاید</small>
+  <div role="status" id="message"></div>
+  <div class="desk">
+    <div class="stage">
+      <div class="canvas" id="preview"></div>
+      <div class="strip" aria-label="انتخاب اسلاید"></div>
+      <div class="sequence"><button id="prev">انتقال به قبل</button><button id="remove">حذف اسلاید</button><button id="next">انتقال به بعد</button></div>
+    </div>
+    <div class="sf-design-tools" id="design-tools"></div>
+  </div>
+</div>
+<script src="design.js"></script><script src="templates.js"></script><script src="export.js"></script><script src="design-editor.js"></script><script src="trial.js"></script>
+</body></html>

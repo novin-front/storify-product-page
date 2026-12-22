@@ -1,0 +1,29 @@
+.trial{max-width:1180px;margin:auto;padding:16px 4vw 50px}
+.topbar,.commands,.sequence,.strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.topbar{border-bottom:1px solid #ffffff24;padding-bottom:14px}
+.topbar a{color:#c6bbff;font-size:20px;text-decoration:none;font-weight:900}
+.topbar button{margin-inline-start:auto}
+.intro h1{font-size:clamp(22px,3vw,34px);margin:18px 0 0}
+.intro p,.trial small{color:#cec9dd}
+.commands{margin-bottom:8px}
+.trial button{border-radius:12px}
+.commands .primary,#save,.strip [aria-pressed=true]{background:#7352db;color:white}
+#message{color:#a6f2dc;min-height:28px}
+.desk{display:grid;grid-template-columns: minmax(310px, .85fr) minmax(0,1.15fr);gap:24px;align-items:start}
+.stage{position:sticky;top:10px;padding:12px;border-radius:22px;background:#ffffff08}
+.stage #preview{width:min(100%,36dvh,350px);aspect-ratio:9/16;margin:0 auto 12px;max-height:none}
+.strip,.sequence{justify-content:center;margin-top:8px}
+.sequence button,.strip button{padding:6px 10px;font-size:13px}
+#design-tools{min-width:0;margin:0;background:#1c1c2a;border-radius:20px;padding:16px}
+#design-tools :is(input,select,textarea){min-width:0;max-width:100%}
+#design-tools button{white-space:normal}
+#design-tools details{scroll-margin:20px}
+@media(max-width:780px){
+.desk{grid-template-columns:100%;gap:12px}
+.stage{position:static}
+.trial{padding:10px}
+.topbar{font-size:12px}
+.topbar a{font-size:16px}
+.commands button,.topbar button{font-size:13px;padding:6px 10px}
+#design-tools{padding:10px}
+}

@@ -57,3 +57,18 @@ document.getElementById('workspace-shot').addEventListener('load', ({target}) =>
         for (const button of controls.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button === selected));
     });
 })();
+
+;(() => {
+  const section = document.querySelector('.sf-release');
+  if (!section) return;
+  const buttons = section.querySelectorAll('button');
+  function select(current) {
+    buttons.forEach(button => {
+      button.setAttribute('aria-pressed', String(current === button));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = current !== button;
+    });
+  }
+  buttons.forEach(button => button.addEventListener('click', () => select(button)));
+  select(buttons[0]);
+  section.classList.add('ready');
+})();
